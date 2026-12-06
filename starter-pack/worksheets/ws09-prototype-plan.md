@@ -10,9 +10,9 @@
 ---
 
 ### **1. IDENTITAS KELOMPOK & DOKUMEN RUJUKAN**
-* **Nama Kelompok / Kelas**: __________________________________________________
-* **Objek UMKM Mitra**: __________________________________________________
-* **Phase Lead 5 (Build)**: __________________________________________________ (NIM: __________________)
+* **Nama Kelompok / Kelas**: Bugenvil / A
+* **Objek UMKM Mitra**: Laundry Que
+* **Phase Lead 5 (Build)**: Arselly Tri Kurniasari (NIM: 2600016043)
 * **Dokumen Rujukan D2**: Deliverable D2 (System & Solution Design) tanggal: _______________
 
 ---
@@ -45,9 +45,10 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Peran | Nama Mahasiswa | NIM | Tanda Tangan | Tanggal |
 | :--- | :--- | :---: | :---: | :---: |
-| **Phase Lead 5 (Build)** | ________________________ | ______________ | _______________ | ___________ |
-| **Anggota Tim 1** | ________________________ | ______________ | _______________ | ___________ |
-| **Anggota Tim 2** | ________________________ | ______________ | _______________ | ___________ |
-| **Anggota Tim 3** | ________________________ | ______________ | _______________ | ___________ |
+| **Phase Lead 5 (Build)** | Arselly Tri Kurniasari | 2600016043 | _______________ | ___________ |
+| **Anggota Tim 1** | Lailatul Fitriyah | 2600016001 | _______________ | ___________ |
+| **Anggota Tim 2** | Davina Walasyah | 2600016002 | _______________ | ___________ |
+| **Anggota Tim 3** | Zaskia Azwa M | 2600016018 | _______________ | ___________ |
+| **Anggota Tim 4** | Atiqah Subandono | 2600016026 | _______________ | ___________ |
 
 * **Dosen Pengampu / Coach**: ________________________ | **Status Checkpoint WS09**: [  ] Disetujui  [  ] Revisi Minor
