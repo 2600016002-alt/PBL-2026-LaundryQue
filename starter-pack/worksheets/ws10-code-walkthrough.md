@@ -10,7 +10,7 @@
 ---
 
 ### **1. IDENTITAS KELOMPOK**
-* **Nama Kelompok / Kelas**: __________________________________________________
+* **Nama Kelompok / Kelas**:Kelompok Bugenvil / A
 * **Objek UMKM Mitra**: __________________________________________________
 
 ---

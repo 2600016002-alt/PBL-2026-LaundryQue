@@ -45,10 +45,10 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Peran | Nama Mahasiswa | NIM | Tanda Tangan | Tanggal |
 | :--- | :--- | :---: | :---: | :---: |
-| **Phase Lead 5 (Build)** | Arselly Tri Kurniasari | 2600016043 | _______________ | ___________ |
-| **Anggota Tim 1** | Lailatul Fitriyah | 2600016001 | _______________ | ___________ |
-| **Anggota Tim 2** | Davina Walasyah | 2600016002 | _______________ | ___________ |
-| **Anggota Tim 3** | Zaskia Azwa M | 2600016018 | _______________ | ___________ |
-| **Anggota Tim 4** | Atiqah Subandono | 2600016026 | _______________ | ___________ |
+| **Phase Lead 5 (Build)** | Arselly Tri Kurniasari | 2600016043 | [image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/main/starter-pack/assets/ttd%20arselly.png) | ___________ |
+| **Anggota Tim 1** | Lailatul Fitriyah | 2600016001 | [image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/main/starter-pack/assets/ttd%20laila.png) | ___________ |
+| **Anggota Tim 2** | Davina Walasyah | 2600016002 | [image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/main/starter-pack/assets/ttd%20davina.png) | ___________ |
+| **Anggota Tim 3** | Zaskia Azwa M | 2600016018 | [image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/main/starter-pack/assets/ttd%20zaskia.png) | ___________ |
+| **Anggota Tim 4** | Atiqah Subandono | 2600016026 | [image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/main/starter-pack/assets/ttd%20atiqah.png) | ___________ |
 
 * **Dosen Pengampu / Coach**: ________________________ | **Status Checkpoint WS09**: [  ] Disetujui  [  ] Revisi Minor
