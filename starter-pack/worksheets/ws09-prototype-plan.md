@@ -25,7 +25,7 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 | :---: | :--- | :--- | :--- | :---: |
 | **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol, mengelola perulangan navigasi, dan *exit application*. | [Nama Mahasiswa / NIM] | ____ Jam |
 | **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Input data pelanggan, pilih layanan (Cuci/Keringkan), hitung total, dan pilih pembayaran (Cash/QRIS). | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Load & save data `inventory.json`, Membuat format nota digital dan kirim pesan nota otomatis ke WhatsApp Pelanggan. | [Nama Mahasiswa / NIM] | ____ Jam |
+| **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Membuat format nota digital dan kirim pesan nota otomatis ke WhatsApp Pelanggan. | [Nama Mahasiswa / NIM] | ____ Jam |
 | **MOD-04** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, menghitung total omzet harian, dan menampilkan ringkasan transaksi. | [Nama Mahasiswa / NIM] | ____ Jam |
 | **MOD-05** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengirim laporan harian ke WhatsApp Admin | [Nama Mahasiswa / NIM] | ____ Jam |
 
