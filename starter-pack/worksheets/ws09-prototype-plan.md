@@ -24,9 +24,11 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 | Kode Modul | Nama Modul Program CLI | Deskripsi Fungsi & Fitur Utama | Penanggung Jawab (PIC Individu) | Target Estimasi Waktu (Jam) |
 | :---: | :--- | :--- | :--- | :---: |
 | **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol, mengelola perulangan navigasi, dan *exit application*. | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Input kode barang, validasi stok, hitung subtotal, proses bayar/kembalian, & simpan transaksi. | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-03** | **Inventaris & Data (`inventory_module.py`)** | Load & save data `inventory.json`, pembaruan sisa stok *real-time*, & tampilan katalog. | [Nama Mahasiswa / NIM] | ____ Jam |
+| **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Input data pelanggan, pilih layanan (Cuci/Keringkan), hitung total, dan pilih pembayaran (Cash/QRIS). | [Nama Mahasiswa / NIM] | ____ Jam |
+| **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Load & save data `inventory.json`, Membuat format nota digital dan kirim pesan nota otomatis ke WhatsApp Pelanggan. | [Nama Mahasiswa / NIM] | ____ Jam |
 | **MOD-04** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, menghitung total omzet harian, dan menampilkan ringkasan transaksi. | [Nama Mahasiswa / NIM] | ____ Jam |
+| **MOD-05** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengirim laporan harian ke WhatsApp Admin | [Nama Mahasiswa / NIM] | ____ Jam |
+
 
 ---
 
@@ -35,7 +37,7 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 | Tahapan Sprint | Target Deliverable / Fitur | Tanggal Target Selesai | Kriteria Selesai (*Definition of Done*) |
 | :--- | :--- | :---: | :--- |
 | **Sprint 1 (M9)** | Skeleton Modul Main & Inisialisasi Data JSON | DD/MM/YYYY | Menu CLI terbuka dan file `inventory.json` terbaca tanpa eror. |
-| **Sprint 2 (M10)** | Modul Kasir & Auto Update Stok (POS) | DD/MM/YYYY | Transaksi berjalan, kalkulasi kembalian tepat, stok berkurang otomatis. |
+| **Sprint 2 (M10)** | Modul Kasir & Pengiriman Nota (POS) | DD/MM/YYYY | Kasir dapat memproses transaksi lengkap dan pesan nota otomatis terkirim serta diterima di WhatsApp pelanggan |
 | **Sprint 3 (M11)** | Error Handling, Sesi Critique II & Fix Bugs | DD/MM/YYYY | Bebas crash saat input salah, lulus pengujian teman sejawat. |
 | **Sprint 4 (M12)** | Modul Laporan, Validasi UAT Mitra, & D3 Final | DD/MM/YYYY | Laporan omzet tercetak, UAT disetujui pemilik UMKM mitra. |
 
