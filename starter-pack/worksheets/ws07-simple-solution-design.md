@@ -93,66 +93,53 @@ text
 ALGORITMA Pengiriman_Nota_Laundry_Que
 
 KAMUS BAHASA
-    nama            : STRING
-    no_telepon      : STRING
-    pelanggan       : STRING
-    layanan         : STRING
-    pembayaran      : STRING
-    harga           : INTEGER
-    status_lunas    : BOOLEAN
+    nama                      : STRING
+    no_telepon                : STRING
+    pelanggan_terdaftar       : BOOLEAN
+    layanan                   : INTEGER
+    pembayaran                : STRING
+    harga                     : INTEGER
+    total_bayar               : INTEGER
+    status_lunas              : BOOLEAN
 
 ALUR LOGIKA:
-  MULAI
-  INPUT nama, no_telepon
+def proses_nota_laundryque():
+    nama = input("Nama: ")
+    no_hp = input("No. HP ")
 
-CEK DATA PELANGGAN
+  # Sistem Python
+   if pelanggan_terdaftar(no_hp):
+       pelanggan = ambil_data_-pelanggan(no_hp)
+   else:
+       pelanggan = simpan_pelanggan_baru(nama, no_hp)
 
-  IF pelanggan ditemukan THEN
-    OUTPUT "Pelanggan lama"
+  # Kasir Pilih Layanan
+  layanan, harga = None, 0
+  while layanan is None:
+      if tanya("Pilih Cuci & Kering?"):
+          layanan, harga = "Cuci dan Keringkan", 20000
+      elif tanya("Pilih Cuci?"):
+          layanan, harga = "Cuci", 10000
+      elif tanya("Pilih Kering?"):
+          layanan, harga = "keringkan", 10000
+      # else: pilih ulang
 
-  ELSE
-    MASUKKAN nama, no_telepon
-    MASUKKAN DATA PELANGGAN
-    
-ENDIF
+total = hitung_total(harga)
 
-  OUTPUT "Pilih jenis layanan"
-  OUTPUT "1. Cuci kering Rp20.000"
-  OUTPUT "2. Cuci Rp10.000"
-  OUTPUT "3. Kering Rp10.000"
+metode = input("Metode Pembayaran (Cash/QRIS): ")
+if metode == "Cash":
+    konfirmasi_cash(total)
+elif metode == "QRIS":
+    konfirmasi_qris(total)
+status = "Lunas"
 
-INPUT layanan
+transaksi = simpan_transaksi(pelanggan, layanan, total, metode, status)
+nota = buat_nota(transaksi)
 
-IF layanan = 1 THEN
-    harga = 20000
-ELIF layanan = 2 THEN
-    harga = 10000
-ELIF layanan = 3 THEN
-    harga = 10000
-ELSE
-    OUTPUT "Pilihan layanan tidak tersedia"
-ENDIF
-
-OUTPUT "Pilih pembayaran"
-OUTPUT "1. Cash"
-OUTPUT "2. QRIS"
-
-INPUT pembayaran
-
-IF pembayaran = "Cash" THEN
-    OUTPUT " KonfirmasiPembayaran Cash"
-    
-ELIF pembayaran = "QRIS" THEN
-    OUTPUT "Konfirmasi pembayaran QRIS"
-    status_lunas = TRUE
-ENDIF
-
-OUTPUT "Lunas"
-BUAT NOTA
-KIRIM NOTA KE WHATSAPP
-
-SELESAI
-
+# Klik tombol kirim WhatsApp
+pesan = siapkan_pesan_wa(nota)
+kirim_pesan(pesan, no_hp)
+#Pelanggan: nota diterima selesai
 
 ---
 
