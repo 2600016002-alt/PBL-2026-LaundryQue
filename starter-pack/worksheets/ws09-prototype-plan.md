@@ -23,11 +23,11 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 
 | Kode Modul | Nama Modul Program CLI | Deskripsi Fungsi & Fitur Utama | Penanggung Jawab (PIC Individu) | Target Estimasi Waktu (Jam) |
 | :---: | :--- | :--- | :--- | :---: |
-| **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol, mengelola perulangan navigasi, dan *exit application*. | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Input data pelanggan, pilih layanan (Cuci/Keringkan), hitung total, dan pilih pembayaran (Cash/QRIS). | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Membuat format nota digital dan kirim pesan nota otomatis ke WhatsApp Pelanggan. | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-04** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, menghitung total omzet harian, dan menampilkan ringkasan transaksi. | [Nama Mahasiswa / NIM] | ____ Jam |
-| **MOD-05** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengirim laporan harian ke WhatsApp Admin | [Nama Mahasiswa / NIM] | ____ Jam |
+| **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol, mengelola perulangan navigasi, dan *exit application*. | Zaskia Azwa Mutmainah / 2600016018 | ____ Jam |
+| **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Input data pelanggan, pilih layanan (Cuci/Keringkan), hitung total, dan pilih pembayaran (Cash/QRIS). | Lailatul Fitriyah / 26000160001| ____ Jam |
+| **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Membuat format nota digital dan kirim pesan nota otomatis ke WhatsApp Pelanggan. | Arselly Tri Kurniasari / 2600016043 | ____ Jam |
+| **MOD-04** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, menghitung total omzet harian, dan menampilkan ringkasan transaksi. | Davina Walasyah / 2600016002 | ____ Jam |
+| **MOD-05** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengirim laporan harian ke WhatsApp Admin | Atiqah Subandono / 2600016026 | ____ Jam |
 
 
 ---
