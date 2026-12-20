@@ -58,8 +58,8 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 │    • Perangkat Fisik Output: Handphone                                  │
 ├──────────────────────────────────────────────────────────────┤
 │ 3. SOFTWARE RESOURCES (Aplikasi & Prosedur Operational)                 │
-│    • Aplikasi Program: Google Sheet, Google App Script, WhatsApp API, Python.   
-│    • Prosedur Pengguna: Masukkan data pelanggan ke Google Sheet lalu diproses oleh Google apps Script. Setelah itu WhatsApp API akan mengirimkan pesan nota secara otomatis ke nomor pelanggan.                                                                │
+│    • Aplikasi Program: Python, Vscode, dan WhatsApp                     |
+│    • Prosedur Pengguna: Setelah membayar, sistem secara otomatis membuat draft kode python struk belanjaan, sehingga kasir hanya perlu menyalin dan mengirimkan ke whatsapp pelanggan.                                                                │
 ├──────────────────────────────────────────────────────────────┤
 │ 4. DATA RESOURCES (Struktur Data & Basis Data)                          │
 │    • Data Transaksi: Data transaksi tersimpan dalam aplikasi Spintrack  │
