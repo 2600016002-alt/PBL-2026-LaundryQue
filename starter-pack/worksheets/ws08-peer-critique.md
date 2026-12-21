@@ -17,10 +17,9 @@
 
 ### 1. Identifikasi Kelompok & Reviewer
 
-* **Nama Tim Penyaji:** ..................................................
-* **Nama Tim Penguji (Reviewer):** ..................................................
-* **Tanggal Sesi Critique I:** ..................................................
-
+* **Nama Tim Penyaji:** Lauvi
+* **Nama Tim Penguji (Reviewer):** Bugenvil
+* **Tanggal Sesi Critique I:** 21/12/2026
 ### 2. Matriks Evaluasi Saksi Critique I (Penguji Sejawat)
 
 > **Petunjuk untuk Tim Penguji:** Berikan nilai pada rentang 1 hingga 5 disertai masukan yang membangun sesuai prinsip *Be Kind, Be Specific, Be Helpful*.
