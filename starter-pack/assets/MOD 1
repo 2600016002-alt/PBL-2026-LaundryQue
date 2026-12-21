@@ -1,0 +1,42 @@
+while True:
+  print("=== SELAMAT DATANG DI SPINTRACK LAUNDRY ===")
+  print("MENU UTAMA")
+  print("1. Kasir & Transaksi")
+  print("2. Nota Digital")
+  print("3. Laporan & Rekap")
+  print("4. Keluar")
+  print("===========================================")
+
+  pilihan = input("Pilih Menu: ")
+
+  if pilihan == "1":
+    print("Kasir & Transaksi")
+
+  elif pilihan == "2":
+    print("Nota Digital")
+
+  elif pilihan == "3":
+      print("Laporan & Rekap")
+      print("1. Lihat Rekap Transaksi & Omzet Harian")
+      print("2. Kirim Laporan WhatsApp")
+      print("3. Kembali ke Menu Utama")
+
+      submenu = input("pilih sub menu: ")
+
+      if submenu == "1":
+        print("Lihat Rekap Transaksi & Omzet Harian")
+
+      elif submenu == "2":
+        print("Kirim Laporan WhatsApp")
+
+      elif submenu == "3":
+        print("Kembali ke Menu Utama")
+      else:
+        print("submenu tidak tersedia")
+
+  elif pilihan == "4":
+      print("Terima Kasih!")
+      break
+
+  else:
+      print("Pilihan tidak tersedia")
