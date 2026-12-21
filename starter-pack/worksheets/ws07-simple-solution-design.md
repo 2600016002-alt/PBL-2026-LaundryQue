@@ -78,7 +78,15 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 
 * **Input:**
-  *
+  * karyawan membuka menu "Riwayat Barang Habis"
+  * data dari sitem: nama bahan baku, status stok, waktu habis
+  * karyawan menekan tombol "salin"
+
+* **Prosessing:**
+* Sistem mengambil data stock, memfilter yang berstatus habis,
+memformat rekapan, lalu menyalin ke clipboard
+
+*
 
 ---
 
