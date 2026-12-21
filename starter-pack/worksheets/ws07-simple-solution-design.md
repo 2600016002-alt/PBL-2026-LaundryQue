@@ -16,7 +16,7 @@
 #### 1. IDENTIFIKASI KELOMPOK & SOLUSI
 * **Nama Tim:** Tim Bugenvil
 * **Nama UMKM Mitra:** Laundry Que
-* **Judul Solusi SI:** Pembuatan dan pengiriman Nota ke Pelanggan 
+* **Judul Solusi SI:** Pembuatan dan pengiriman Nota ke Pelanggan dan rekapitulasi laundry
 * **Phase Lead 4 (Design):** Lailatul Fitriyah
 
 ---
@@ -26,7 +26,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 | Lapisan Arsitektur | Komponen Solusi Tim | Keterangan & Batasan |
 | :--- | :--- | :--- |
-| **1. Process Layer** *(Alur Kerja To-Be)* | 1.Kasir memasukkan data transaksi pelanggan ke sistem Phyton. 2.Sistem menghitung total pembayaran secara otomatis. 3. mengirim nota ke pelanggan  | Alur transaksi kasir To-Be lebih efisien dibandingkan As-Is karena mengurangi pencatatan manual. |
+| **1. Process Layer** *(Alur Kerja To-Be)* | 1.Kasir memasukkan data transaksi pelanggan ke sistem Phyton. 2.Sistem menghitung total pembayaran secara otomatis. 3. mengirim nota ke pelanggan. 4.| Alur transaksi kasir To-Be lebih efisien dibandingkan As-Is karena mengurangi pencatatan manual. |
 | **2. Data Layer** *(Struktur Data Logis)* | 1. Tabel Data Pelanggan. 2. Tabel Transaksi. 3. Tabel Nota Pembayaran. | Entitas data disimpan dalam sistem Phyton dan saling berkaitan sesuai kebutuhan operasional Laundry Que. |
 | **3. Application Layer** *(Modul Program)* | 1. Phyton sebagai aplikasi utama. 2. Form input transaksi. 3. Rumus otomatis untuk menghitung total pembayaran. 4. Template nota pembayaran. | Modul utama: Input transaksi, hitung total/diskon, pembuatan nota |
 | **4. Infrastructure Layer** *(Perangkat Fisik)* |1. Laptop atau komputer kasir. 2. Smartphone karyawan. 3. Koneksi internet Wi-Fi atau data seluler. 4. sistem Phyton. 5. Sistem operasi Windows atau Android. | Hardware: Smartphone POS; Net: Wi-Fi/4G; OS: Windows/Android. |
@@ -75,6 +75,10 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * memastikan jumlah tabung yang di gunakan lebih dari 0
   * memastikan jumlah layanan sudah dipilih
   * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan harga layanan,
+
+
+* **Input:**
+  *
 
 ---
 
