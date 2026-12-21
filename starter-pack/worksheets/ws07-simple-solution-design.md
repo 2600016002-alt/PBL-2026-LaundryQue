@@ -34,7 +34,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 ---
 
 #### 3. SPESIFIKASI IPO (INPUT - PROCESSING - OUTPUT - STORAGE - CONTROL)
-* **Fitur Fungsional Utama:** Pemberitahuan otomatis restock barang
+* **Fitur Fungsional Utama:** Pengiriman Nota Laundry Que
 
 * **Input:**
   * Nama pelanggan
@@ -76,23 +76,34 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * memastikan jumlah layanan sudah dipilih
   * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan harga layanan,
 
+* **Fitur Fungsional Utama:** Rekapan riwayat barang habis untuk pengajuan restock
 
 * **Input:**
-  * karyawan membuka menu "Rekapitulasi Harian"
-  * data dari sitem: 
+  * karyawan membuka menu "Rekapan riwayat Barang Habis"
+  * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, status
   * karyawan menekan tombol "salin"
 
 * **Prosessing:**
-* sistem mengambil data stock.
-* barang yang berstatus habis.
-* menyusun rekapan harian laundry.
-* lalu menyalin ke clipboard.
-
+ * sistem menerima permintaan membuka menu "Riwayat barang habis".
+ * sistem mengecek apakah ada barang habis.
+ * sistem memilih bahan baku yang statusnya sudah mencapai batas habis.
+ * sistem mengurutkan bahan baku mana yg habis duluan berdasarkan waktunya
+ * sistem menyusun rekapan menjadi teks yang rapi(nomor, nama barang, waktu habis)
+ * sistem menyalin teks ke clipboard, saat tombol "Salin" ditekan.
 
 * **Output:**
-* daftar barang habis( nama + waktu habis ).
-* teks rekapan rapi.
-* muncul notifikasi "rekapan berhasil disalin".
+ * daftar barang habis ( nama + waktu habis ) tertulis di layar.
+ * teks rekapan siap di tempel ke "WhatsAap".
+ * muncul notifikasi "Rekapan berhasil disalin".
+
+* **Storage:**
+ * menyimpan data barang mana yang habis, waktu dan tanggal barang yang habis, data di simpan di database sistem
+
+* **Control (Error Handling):**
+ * nama barang tidak boleh kosong
+ * waktu habis tidak menggunakan format tanggal dan jam yang benar 
+ * jumlah stock harus angka dan tidak kurang dari 0
+ * sistem menyimpan data barang habis (nama barang, tanggal, dan jam ) jika datanya lengkap.
 
 ---
 
@@ -158,6 +169,24 @@ nota = buat_nota(transaksi)
 pesan = siapkan_pesan_wa(nota)
 kirim_pesan(pesan, no_hp)
 #Pelanggan: nota diterima selesai
+
+ALGORITMA Rekapan riwayat barang habis untuk pengajuan restock
+
+KAMUS BAHASA
+    nama_barang               : STRING
+    pelanggan_terdaftar       : BOOLEAN
+    layanan                   : INTEGER
+    pembayaran                : STRING
+    harga                     : INTEGER
+    total_bayar               : INTEGER
+    status_lunas              : BOOLEAN
+    
+INPUT: karyawan membuka menu 
+MULAI
+
+
+
+SELESAI
 
 ---
 
