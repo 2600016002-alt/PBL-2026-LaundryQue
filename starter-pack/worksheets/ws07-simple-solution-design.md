@@ -78,15 +78,21 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 
 * **Input:**
-  * karyawan membuka menu "Riwayat Barang Habis"
-  * data dari sitem: nama bahan baku, status stok, waktu habis
+  * karyawan membuka menu "Rekapitulasi Harian"
+  * data dari sitem: 
   * karyawan menekan tombol "salin"
 
 * **Prosessing:**
-* Sistem mengambil data stock, memfilter yang berstatus habis,
-memformat rekapan, lalu menyalin ke clipboard
+* sistem mengambil data stock.
+* barang yang berstatus habis.
+* menyusun rekapan harian laundry.
+* lalu menyalin ke clipboard.
 
-*
+
+* **Output:**
+* daftar barang habis( nama + waktu habis ).
+* teks rekapan rapi.
+* muncul notifikasi "rekapan berhasil disalin".
 
 ---
 
