@@ -80,7 +80,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 * **Input:**
   * karyawan membuka menu "Rekapan riwayat Barang Habis"
-  * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, status
+  * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, status 
   * karyawan menekan tombol "salin"
 
 * **Prosessing:**
@@ -101,7 +101,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 * **Control (Error Handling):**
  * nama barang tidak boleh kosong
- * waktu habis tidak menggunakan format tanggal dan jam yang benar 
+ * waktu habis harus menggunakan format tanggal dan jam yang benar 
  * jumlah stock harus angka dan tidak kurang dari 0
  * sistem menyimpan data barang habis (nama barang, tanggal, dan jam ) jika datanya lengkap.
 
@@ -138,7 +138,7 @@ def proses_nota_laundryque():
 
   # Sistem Python
    if pelanggan_terdaftar(no_hp):
-       pelanggan = ambil_data_-pelanggan(no_hp)
+       pelanggan = ambil_data_pelanggan(no_hp)
    else:
        pelanggan = simpan_pelanggan_baru(nama, no_hp)
 
@@ -170,19 +170,113 @@ pesan = siapkan_pesan_wa(nota)
 kirim_pesan(pesan, no_hp)
 #Pelanggan: nota diterima selesai
 
-ALGORITMA Rekapan riwayat barang habis untuk pengajuan restock
+ALGORITMA Rekapan_riwayat_barang_habis
 
 KAMUS BAHASA
     nama_barang               : STRING
-    pelanggan_terdaftar       : BOOLEAN
-    layanan                   : INTEGER
-    pembayaran                : STRING
-    harga                     : INTEGER
-    total_bayar               : INTEGER
-    status_lunas              : BOOLEAN
-    
-INPUT: karyawan membuka menu 
-MULAI
+    total_barang              : INTEGER
+    waktu_habis               : INTEGER
+    stok_saat_ini             : STRING
+    tanggal                   : INTEGER
+     
+FUNGSI parse_waktu(nilai):
+    if nilai == NULL ATAU TRIM(STRING(nilai)) == "":
+        KEMBALIKAN NULL
+
+    FORMAT_VALID = ["YYYY-MM-DD HH:MM:SS", "YYYY-MM-DD HH:MM", "DD/MM/YYYY HH:MM"]
+    sekarang = WAKTU_SEKARANG()
+    teks = TRIM(STRING(nilai))
+
+    UNTUK SETIAP fmt DI FORMAT_VALID:
+        if COCOK_FORMAT(teks, fmt):
+            hasil = KONVERSI_STRING_KE_DATETIME(teks, fmt)
+            if hasil > sekarang:
+                KEMBALIKAN NULL
+            KEMBALIKAN hasil
+        else:
+            LANJUTKAN
+
+    KEMBALIKAN NULL
+
+
+PROSEDUR muat_dan_rekam_riwayat_barang_habis(data_stok, riwayat_db):
+
+    if data_stok == NULL ATAU data_stok KOSONG:
+        TAMPILKAN "Belum ada riwayat barang habis."
+        KEMBALIKAN ""
+
+    barang_habis = []
+    nama_tercatat = HIMPUNAN_KOSONG()
+
+    UNTUK SETIAP item DI data_stok:
+        if item["nama"] == NULL:
+            LANJUTKAN
+
+        nama   = TRIM(STRING(item["nama"]))
+        stok   = item["stok"]
+        batas  = item["batas_habis"]
+        status = item["status"]
+        waktu  = parse_waktu(item["waktu_habis"])
+
+        if nama == "":
+            LANJUTKAN
+        elif stok BUKAN ANGKA ATAU stok < 0:
+            LANJUTKAN
+        elif batas BUKAN ANGKA ATAU batas < 0:
+            LANJUTKAN
+        elif status != "HABIS" ATAU stok > batas:
+            LANJUTKAN
+
+        if LOWER(nama) TIDAK ADA DI nama_tercatat:
+            TAMBAHKAN LOWER(nama) KE nama_tercatat
+            TAMBAHKAN {nama: nama, waktu_habis: waktu} KE barang_habis
+
+        if waktu != NULL:
+            record = {
+                nama: nama,
+                tanggal: FORMAT_TANGGAL(waktu, "YYYY-MM-DD"),
+                jam: FORMAT_JAM(waktu, "HH:MM:SS")
+            }
+            if record TIDAK ADA DI riwayat_db:
+                TAMBAHKAN record KE riwayat_db
+
+    if barang_habis KOSONG:
+        TAMPILKAN "Belum ada riwayat barang habis."
+        KEMBALIKAN ""
+        
+    URUTKAN barang_habis BERDASARKAN:
+        1. (waktu_habis == NULL) ASC
+        2. waktu_habis ASC
+        3. LOWER(nama) ASC
+
+    baris_rekapan = ["LAPORAN RESTOCK"]
+    nomor = 1
+    UNTUK SETIAP b DI barang_habis:
+        if b.waktu_habis != NULL:
+            teks_waktu = FORMAT_DATETIME(b.waktu_habis, "DD/MM/YYYY HH:MM")
+        else:
+            teks_waktu = "waktu tidak tercatat"
+
+        TAMPILKAN "- " + b.nama + " (" + teks_waktu + ")"
+        TAMBAHKAN nomor + ". " + b.nama + " - " + teks_waktu KE baris_rekapan
+        nomor = nomor + 1
+
+    teks_rekapan = GABUNGKAN(baris_rekapan, "\n")
+    TAMPILKAN teks_rekapan
+
+    KEMBALIKAN teks_rekapan
+
+
+PROSEDUR saat_tombol_salin_ditekan(teks_rekapan):
+    if teks_rekapan KOSONG:
+        KELUAR
+
+    if SALIN_KE_CLIPBOARD(teks_rekapan) == BERHASIL:
+        TAMPILKAN "Rekapan berhasil disalin."
+    else:
+        TAMPILKAN "Gagal salin otomatis, salin manual:"
+        TAMPILKAN teks_rekapan
+
 
 
 
