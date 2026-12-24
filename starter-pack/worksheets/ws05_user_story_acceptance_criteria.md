@@ -86,7 +86,7 @@ Susun kriteria penerimaan terstruktur untuk User Story 1 (mencakup Skenario Suks
 ### Skenario 3B: Pelanggan Menolak Estimasi Waktu (Exception Path)
 * **Diberikan (Given):** Seluruh tabung mesin cuci sedang penuh dan kasir mencoba memberi tahu estimasi waktu kepada pelanggan.
 * **Ketika (When):** Pelanggan menolak estimasi waktu tersebut dan memilih tidak menyetujui antrian.
-* **Maka (Then):** Kasir tidak memasukkan data pelanggan ke sistem dan memberikan opsi kepada pelanggan untuk membatalkan transaksi atau mengalihkan pesanan ke lain waktu.
+* **Maka (Then):** Kasir tidak memasukkan data pelanggan ke sistem dan memberikan opsi kepada pelanggan untuk membatalkan transaksi atau mengalihkan pesanan ke pelanggan yang lain.
 
 ---
 
