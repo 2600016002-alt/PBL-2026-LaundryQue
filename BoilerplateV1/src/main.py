@@ -1,0 +1,86 @@
+"""
+MAIN - Program utama tim
+PBL Level 1 | BERKAS INI DIISI OLEH MAHASISWA
+
+Cara menjalankan (Python 3.10+):
+    python src/main.py
+
+Tiga hal yang kalian kerjakan di berkas ini:
+    1. Daftarkan tabel data (nama tabel dan kolom) sesuai desain D2/WS07.
+    2. Tulis fungsi fitur kalian sendiri (logika yang menjawab masalah mitra).
+    3. Daftarkan fitur ke menu.
+
+Yang TIDAK perlu kalian kerjakan:
+    - Membuat berkas CSV, judul kolom, id otomatis  -> sudah di datastore.py
+    - Membuat tampilan tabel, input angka, menu     -> sudah di ui.py
+Baca PANDUAN.md untuk daftar fungsi dan contoh pemakaiannya.
+
+Setiap anggota harus bisa menjelaskan seluruh isi berkas ini (dan apa yang
+dilakukan tiap fungsi dari datastore.py/ui.py yang dipanggil) pada Gate 2.
+Catat pemakaian template dan bantuan AI pada TPL-07.
+"""
+
+import datastore as ds
+import ui
+
+
+# ===========================================================================
+# 1. DAFTARKAN TABEL DATA                                   <- TODO TIM
+# ===========================================================================
+# Satu baris per tabel. Kolom pertama WAJIB "id".
+# Contoh di bawah hanya penanda tempat. Ganti sesuai desain kalian.
+
+ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
+# ds.siapkan_tabel("tabel_kedua", ["id", "...", "..."])     # tambah bila perlu
+ds.siapkan_tabel("nota", ["id","layanan","sabun","pelembut","id_mesin","berat"])
+
+
+# ===========================================================================
+# 2. FUNGSI FITUR KALIAN                                    <- TODO TIM
+# ===========================================================================
+# Satu user story = satu fitur = satu fungsi.
+# Kerangka isi fungsi (lihat PANDUAN.md bagian 5):
+#   a. Input     : minta data dari pengguna        (ui.input_...)
+#   b. Validasi  : cek kondisi error (Control)     (if ... : ui.galat(...); return)
+#   c. Proses    : hitung / olah data              (if, for, sum, dsb.)
+#   d. Simpan    : tulis ke CSV                    (ds.tambah / ds.ubah / ds.hapus)
+#   e. Output    : tampilkan hasil                 (ui.sukses / ui.tampilkan_tabel)
+
+def fitur_1():
+    """TODO TIM: ganti nama dan isi fungsi ini.
+
+    Tuliskan di sini (dari D2/WS07):
+      - User story  :
+      - Input       :
+      - Proses      :
+      - Output      :
+      - Storage     :
+      - Control     :
+    """
+    ui.judul("FITUR 1")
+    ui.info("Fitur ini belum dibuat oleh tim.")
+
+
+# ===========================================================================
+# 3. SUSUN MENU                                             <- TODO TIM
+# ===========================================================================
+
+def susun_menu():
+    # Lihat/Tambah/Cari/Ubah/Hapus siap pakai untuk satu tabel.
+    # kolom_angka = kolom yang isinya bilangan bulat (otomatis divalidasi).
+    menu = {}
+    menu["Fitur 1 (ganti nama menu)"] = fitur_1
+    menu.update(ui.buat_menu_crud("data_utama", kolom_angka=["jumlah"]))
+    return menu
+
+
+# ===========================================================================
+# PROGRAM UTAMA (tidak perlu diubah)
+# ===========================================================================
+
+def main():
+    ui.jalankan_menu("NAMA PROGRAM TIM", susun_menu())
+
+
+if __name__ == "__main__":
+    main()
