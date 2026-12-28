@@ -76,6 +76,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * memastikan jumlah layanan sudah dipilih
   * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan harga layanan,
 
+
 * **Fitur Fungsional Utama:** Rekapan riwayat barang habis untuk pengajuan restock
 
 * **Input:**
