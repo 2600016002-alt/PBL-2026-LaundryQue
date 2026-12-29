@@ -55,8 +55,8 @@ def isi_data_tabel():
 #   d. Simpan    : tulis ke CSV                    (ds.tambah / ds.ubah / ds.hapus)
 #   e. Output    : tampilkan hasil                 (ui.sukses / ui.tampilkan_tabel)
 
-def fitur_1():
-    """TODO TIM: ganti nama dan isi fungsi ini.
+def kasir_transaksi():
+    """TODO MOD-02: ganti nama dan isi fungsi ini.
 
     Tuliskan di sini (dari D2/WS07):
       - User story  :
@@ -66,9 +66,54 @@ def fitur_1():
       - Storage     :
       - Control     :
     """
-    ui.judul("FITUR 1")
+    ui.judul("Kasir & Transaksi")
     ui.info("Fitur ini belum dibuat oleh tim.")
 
+def nota_digital():
+    """TODO MOD-03: ganti nama dan isi fungsi ini.
+
+    Tuliskan di sini (dari D2/WS07):
+      - User story  :
+      - Input       :
+      - Proses      :
+      - Output      :
+      - Storage     :
+      - Control     :
+    """
+    ui.judul("Nota Digital")
+    ui.info("Fitur ini belum dibuat oleh tim.")
+
+def laporan_rekap():
+    """TODO MOD-04 & MOD-05: ganti nama dan isi fungsi ini.
+
+    Tuliskan di sini (dari D2/WS07):
+      - User story  :
+      - Input       :
+      - Proses      :
+      - Output      :
+      - Storage     :
+      - Control     :
+    """
+    ui.judul("Laporan & Rekap")
+    ui.info("Fitur ini belum dibuat oleh tim.")  
+    print("1. Lihat Rekap Transaksi & Omzet Harian")
+    print("2. Kirim Laporan WHatsApp")
+    print("3. Kembali ke Menu Utama")
+
+    submenu = input("Pilih submenu: ")
+
+    if submenu == "1":
+        # MOD-04: isi kode rekap transaksi dan omzet harian disini
+        print("Lihat Rekap Transaksi & Omzet Harian")
+
+    elif submenu == "2":
+        # MOD-05: isi kode kirim laporan WhatsApp disini
+        print("Kirim Laporan WHatsApp")
+
+    elif submenu == "3":
+        print("Kembali ke menu utama")
+    else:
+        print("submenu tidak tersedia")
 
 # ===========================================================================
 # 3. SUSUN MENU                                             <- TODO TIM
@@ -78,8 +123,10 @@ def susun_menu():
     # Lihat/Tambah/Cari/Ubah/Hapus siap pakai untuk satu tabel.
     # kolom_angka = kolom yang isinya bilangan bulat (otomatis divalidasi).
     menu = {}
-    menu["Fitur 1 (ganti nama menu)"] = fitur_1
-    menu.update(ui.buat_menu_crud("data_utama", kolom_angka=["jumlah"]))
+    menu["Kasir & Transaksi"] = kasir_transaksi
+    menu["Nota Digital"] = nota_digital
+    menu["Laporan & Rekap"] = laporan_rekap
+   # menu.update(ui.buat_menu_crud("data_utama", kolom_angka=["jumlah"]))
     return menu
 
 
@@ -88,7 +135,7 @@ def susun_menu():
 # ===========================================================================
 
 def main():
-    ui.jalankan_menu("NAMA PROGRAM TIM", susun_menu())
+    ui.jalankan_menu("SELAMAT DATANG DI SPINTRACK LAUNDRY", susun_menu())
 
 
 if __name__ == "__main__":
