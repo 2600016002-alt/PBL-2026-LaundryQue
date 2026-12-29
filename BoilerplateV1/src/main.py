@@ -33,7 +33,17 @@ import ui
 ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
 # ds.siapkan_tabel("tabel_kedua", ["id", "...", "..."])     # tambah bila perlu
 ds.siapkan_tabel("nota", ["id","layanan","sabun","pelembut","id_mesin","berat"])
+ds.siapkan_tabel("nota", ["id", "nama pelanggan", "no. telpon pelanggan", "jenis layanan", "metode pembayaran"])
+def isi_data_tabel():
+    if not ds.semua("nota"):
+        ds.tambah("nota", {"nama pelanggan": "Citra", "no. telpon pelanggan": "08222222222", "jenis layanan": "cuci kering", "metode pembayaran": "Qris"})
+        ds.tambah("nota", {"nama pelanggan": "Rizky", "no. telpon pelanggan": "08111111111", "jenis layanan": "cuci", "metode pembayaran": "Tunai"})
 
+ds.siapkan_tabel("restock", ["id", "nama barang", "jumlah barang", "tanggal restock"])
+def isi_data_tabel():
+    if not ds.semua("restock"):
+        ds.tambah("restock", {"nama barang": "Deterjen", "jumlah barang": 10, "tanggal restock": "2026-12-01"})
+        ds.tambah("restock", {"nama barang": "Pewangi", "jumlah barang": 5, "tanggal restock": "2026-12-02"})
 
 # ===========================================================================
 # 2. FUNGSI FITUR KALIAN                                    <- TODO TIM

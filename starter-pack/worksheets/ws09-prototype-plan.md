@@ -26,8 +26,8 @@ Petunjuk: Pecah spesifikasi D2 (*IPO & Flowchart*) menjadi 3–5 modul program C
 | **MOD-01** | **Main Menu & Navigation (`main.py`)** | Menampilkan menu utama konsol, mengelola perulangan navigasi, dan *exit application*. | Zaskia Azwa Mutmainah / 2600016018 | ____ Jam |
 | **MOD-02** | **Kasir & Transaksi (`pos_module.py`)** | Mengelola data pelanggan, menampilkan pilihan layanan laundry, menghitung biaya layanan, serta memproses pembayaran melalui Cash atau QRIS. | Lailatul Fitriyah / 26000160001| ____ Jam |
 | **MOD-03** | **Nota Otomatis (`receipt_module.py`)** | Mengolah data transaksi menjadi nota digital yang berisi informasi pelanggan, layanan yang dipilih, dan total biaya, serta menyiapkan nota untuk dikirim melalui WhatsApp. | Arselly Tri Kurniasari / 2600016043 | ____ Jam |
-| **MOD-04** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, menghitung total pendapatan, dan menyajikan rekap layanan serta metode pembayaran. | Davina Walasyah / 2600016002 | ____ Jam |
-| **MOD-05** | **Laporan & Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengolah hasil rekapitulasi menjadi pesan laporan harian dan mengirimkannya melalui WhatsApp kepada Admin. | Atiqah Subandono / 2600016026 | ____ Jam |
+| **MOD-04** | **Rekap Harian (`report_module.py`)** | Membaca `sales_log.json`, menghitung total pendapatan, dan menyajikan rekap layanan serta metode pembayaran. | Davina Walasyah / 2600016002 | ____ Jam |
+| **MOD-05** | **Laporan Rekap (`report_module.py`)** | Membaca `sales_log.json`, Mengolah hasil rekapitulasi menjadi pesan laporan harian dan mengirimkannya melalui WhatsApp kepada Admin. | Atiqah Subandono / 2600016026 | ____ Jam |
 
 
 ---
