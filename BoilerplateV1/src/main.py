@@ -32,7 +32,6 @@ import ui
 
 ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
 # ds.siapkan_tabel("tabel_kedua", ["id", "...", "..."])     # tambah bila perlu
-ds.siapkan_tabel("nota", ["id","layanan","sabun","pelembut","id_mesin","berat"])
 ds.siapkan_tabel("nota", ["id", "nama pelanggan", "no. telpon pelanggan", "jenis layanan", "metode pembayaran"])
 def isi_data_tabel():
     if not ds.semua("nota"):
