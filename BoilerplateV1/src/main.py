@@ -27,7 +27,7 @@ import ui
 # ===========================================================================
 # 1. DAFTARKAN TABEL DATA                                   <- TODO TIM
 # ===========================================================================
-# Satu baris per tabel. Kolom pertama WAJIB "id".
+# Dua tabel : pembuatan Nota dan restock bahan
 # Contoh di bawah hanya penanda tempat. Ganti sesuai desain kalian.
 
 ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
@@ -46,8 +46,8 @@ ds.siapkan_tabel("nota", ["id","layanan","sabun","pelembut","id_mesin","berat"])
 #   d. Simpan    : tulis ke CSV                    (ds.tambah / ds.ubah / ds.hapus)
 #   e. Output    : tampilkan hasil                 (ui.sukses / ui.tampilkan_tabel)
 
-def fitur_1():
-    """TODO TIM: ganti nama dan isi fungsi ini.
+def :
+    """user story: sebagai karyawan saya ingin me 
 
     Tuliskan di sini (dari D2/WS07):
       - User story  :
