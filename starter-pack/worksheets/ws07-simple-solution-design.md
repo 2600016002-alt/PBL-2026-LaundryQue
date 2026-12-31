@@ -47,16 +47,16 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
                         * Cash
   
 * **Processing:**
-1.Kasir memasukkan nama dan nomor telepon pelanggan.
-2.Sistem memeriksa data pelanggan di database.
-3.Jika pelanggan baru, sistem memasukkan data pelanggan ke database.
-4.Jika pelanggan lama, sistem menggunakan data yang sudah tersedia.
-5.Kasir memilih jenis layanan laundry.
-6.Sistem menentukan harga berdasarkan layanan yang dipilih.
-7.Kasir memilih metode pembayaran (Cash atau QRIS).
-8.Kasir mengonfirmasi apakah pembayaran sudah diterima.
-9.Jika pembayaran sudah lunas, sistem membuat nota.
-10.Sistem mengirimkan nota melalui WhatsApp pelanggan.
+ 1.Kasir memasukkan nama dan nomor telepon pelanggan.
+ 2.Sistem memeriksa data pelanggan di database.
+ 3.Jika pelanggan baru, sistem memasukkan data pelanggan ke database.
+ 4.Jika pelanggan lama, sistem menggunakan data yang sudah tersedia.
+ 5.Kasir memilih jenis layanan laundry.
+ 6.Sistem menentukan harga berdasarkan layanan yang dipilih.
+ 7.Kasir memilih metode pembayaran (Cash atau QRIS).
+ 8.Kasir mengonfirmasi apakah pembayaran sudah diterima.
+ 9.Jika pembayaran sudah lunas, sistem membuat nota.
+ 10.Sistem mengirimkan nota melalui WhatsApp pelanggan.
 
 * **Output:**
   * Informasi nama pelanggan
@@ -76,6 +76,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * memastikan jumlah layanan sudah dipilih
   * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan harga layanan,
 
+
 * **Fitur Fungsional Utama:** Rekapan riwayat barang habis untuk pengajuan restock
 
 * **Input:**
@@ -84,12 +85,12 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * karyawan menekan tombol "salin"
 
 * **Prosessing:**
- * sistem menerima permintaan membuka menu "Riwayat barang habis".
- * sistem mengecek apakah ada barang habis.
- * sistem memilih bahan baku yang statusnya sudah mencapai batas habis.
- * sistem mengurutkan bahan baku mana yg habis duluan berdasarkan waktunya
- * sistem menyusun rekapan menjadi teks yang rapi(nomor, nama barang, waktu habis)
- * sistem menyalin teks ke clipboard, saat tombol "Salin" ditekan.
+ 1. sistem menerima permintaan membuka menu "Riwayat barang habis".
+ 2. sistem mengecek apakah ada barang habis.
+ 3. sistem memilih bahan baku yang statusnya sudah mencapai batas habis.
+ 4. sistem mengurutkan bahan baku mana yg habis duluan berdasarkan waktunya
+ 5. sistem menyusun rekapan menjadi teks yang rapi(nomor, nama barang, waktu habis)
+ 6. sistem menyalin teks ke clipboard, saat tombol "Salin" ditekan.
 
 * **Output:**
  * daftar barang habis ( nama + waktu habis ) tertulis di layar.

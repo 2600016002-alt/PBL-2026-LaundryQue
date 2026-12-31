@@ -1,5 +1,5 @@
 # WORKBOOK: LEMBAR KERJA MAHASISWA WS05
-**Formulasi Kebutuhan Fungsional: User Story & Acceptance Criteria**
+## Formulasi Kebutuhan Fungsional: User Story & Acceptance Criteria
 
 * **Mata Kuliah:** Konsep Sistem Informasi (KSI)
 * **Kerangka Kerja:** Project-Based Learning (PBL) Level 1
@@ -15,10 +15,10 @@
 * **Objek UMKM Mitra:** Laundry Que
 * **Phase Lead 3 (Define):** Atiqah Subandono 2600016026 (Mahasiswa C)
 * **Anggota Tim:**
-  * Lailatul Fitriyah 2600016001
-  * Davina Walasyah 2600016002
-  * Zaskia Azwa Mutmainah 2600016018
-  * Arselly Tri Kurniasari 2600016043
+  * Lailatul Fitriyah (2600016001)
+  * Davina Walasyah (2600016002)
+  * Zaskia Azwa Mutmainah (2600016018)
+  * Arselly Tri Kurniasari (2600016043)
 
 ---
 
@@ -26,10 +26,9 @@
 
 Dalam tahap *Systems Analysis*, fokus utama tim adalah menentukan **APA (What)** yang dibutuhkan pengguna bisnis untuk memecahkan masalahnya, BUKAN **BAGAIMANA (How)** sistem dibangun secara teknis (Marakas & O'Brien, 2013).
 
-**User Story** merepresentasikan kebutuhan fungsional dari sudut pandang pengguna bisnis dengan pola:
-> Sebagai Karyawan Laundry Que, saya ingin sistem secara otomatis membuat draft kode python struk belanjaan dan riwayat barang. Saya tinggal menyalin dan mengirimkan ke whatsapp, Sehingga dapat memangkas waktu dan lebih efisien.
-
-**Acceptance Criteria (Given-When-Then)** mendefinisikan batas kondisi kapan sebuah fitur dinyatakan selesai dan memenuhi syarat penerimaan pengguna (Rainer et al., 2021).
+* **User Story** merepresentasikan kebutuhan fungsional dari sudut pandang pengguna bisnis dengan pola:
+  > *Sebagai Karyawan Laundry Que, saya ingin sistem secara otomatis membuat draft kode python struk belanjaan dan riwayat barang. Saya tinggal menyalin dan mengirimkan ke WhatsApp, sehingga dapat memangkas waktu dan lebih efisien.*
+* **Acceptance Criteria (Given-When-Then)** mendefinisikan batas kondisi kapan sebuah fitur dinyatakan selesai dan memenuhi syarat penerimaan pengguna (Rainer et al., 2021).
 
 ---
 
@@ -39,7 +38,7 @@ Petakan minimal 3 User Story Utama yang langsung menjawab akar masalah pada D1 /
 
 ### User Story 1 (Fitur Nota Kasir / Input)
 * **Sebagai (As a):** Karyawan/kasir Laundry Que
-* **Saya ingin (I want to):** Setelah membayar, sistem secara otomatis membuat draft kode python struk belanjaan, sehingga saya hanya perlu menyalin dan mengirimkan ke whatsapp pelanggan.
+* **Saya ingin (I want to):** Setelah membayar, sistem secara otomatis membuat draft kode python struk belanjaan, sehingga saya hanya perlu menyalin dan mengirimkan ke WhatsApp pelanggan.
 * **Sehingga (So that):** Tidak perlu membuat struk secara manual, hanya perlu menyalin lalu mengirimkan saja.
 
 ### User Story 2 (Fitur Manajemen Stok / Data)
@@ -56,7 +55,7 @@ Petakan minimal 3 User Story Utama yang langsung menjawab akar masalah pada D1 /
 
 ## 4. Workspace B: Acceptance Criteria Berbasis Skenario (Given-When-Then)
 
-Susun kriteria penerimaan terstruktur untuk User Story 1 (mencakup Skenario Sukses dan Skenario Penanganan Error):
+Susun kriteria penerimaan terstruktur untuk User Story (mencakup Skenario Sukses dan Skenario Penanganan Error):
 
 ### Skenario 1A: Transaksi Penjualan Berhasil (Happy Path)
 * **Diberikan (Given):** Pelanggan datang membawa baju lalu kasir memasukkan data pesanan pelanggan (nama, jenis layanan, dan nomor pelanggan). Setelah pelanggan membayar dan transaksi lunas, sistem akan membuat draft kode python struk belanjaan.
@@ -75,8 +74,8 @@ Susun kriteria penerimaan terstruktur untuk User Story 1 (mencakup Skenario Suks
 
 ### Skenario 2B: Formulir Restock Kosong / Belum Memilih Barang (Exception Path)
 * **Diberikan (Given):** Seluruh stok bahan baku laundry di dalam sistem masih tersedia dan belum ada catatan barang yang habis.
-* **Ketika (When):** Karyawan membuka menu "Riwayat Barang Habis" untuk mengambil rekapan pengajuan restock.
-* **Maka (Then):** Sistem menampilkan pesan informasi bahwa "Belum ada riwayat barang habis" sehingga tidak ada data rekapan yang bisa disalin atau dikirimkan ke WhatsApp Admin.
+* **Ketika (When):** Karyawan membuka menu restock untuk mengambil rekapan pengajuan restock namun mengurungkan niat dan membatalkan pengambilan rekapan restock.
+* **Maka (Then):** Sistem menampilkan pesan informasi "Gagal memuat kembali ke menu" sehingga tidak ada data rekapan yang bisa disalin atau dikirimkan ke WhatsApp Admin.
 
 ### Skenario 3A: Pelanggan Datang Sesuai Estimasi Waktu (Happy Path)
 * **Diberikan (Given):** Seluruh tabung mesin cuci sedang penuh saat pelanggan datang menitipkan cucian, dan kasir menginput pesanan ke dalam sistem.
@@ -86,29 +85,28 @@ Susun kriteria penerimaan terstruktur untuk User Story 1 (mencakup Skenario Suks
 ### Skenario 3B: Pelanggan Menolak Estimasi Waktu (Exception Path)
 * **Diberikan (Given):** Seluruh tabung mesin cuci sedang penuh dan kasir mencoba memberi tahu estimasi waktu kepada pelanggan.
 * **Ketika (When):** Pelanggan menolak estimasi waktu tersebut dan memilih tidak menyetujui antrian.
-* **Maka (Then):** Kasir tidak memasukkan data pelanggan ke sistem dan memberikan opsi kepada pelanggan untuk membatalkan transaksi atau mengalihkan pesanan ke pelanggan yang lain.
+* **Maka (Then):** Kasir tidak memasukkan data pelanggan ke sistem dan memberikan opsi kepada pelanggan untuk membatalkan transaksi atau mengalihkan pesanan ke lain waktu.
 
 ---
 
 ## 5. Workspace C: Catatan Validasi Kebutuhan dengan Mitra (Field Confirmation)
 
-* **Tanggal Validasi:** ____________________
-* **Narahubung Mitra:** ____________________ (Pemilik / Staf Kasir)
+* **Tanggal Validasi:** `____________________`
+* **Narahubung Mitra:** `____________________` (Pemilik / Staf Kasir)
 * **Hasil Konfirmasi User Story:**
   * [ ] Seluruh User Story disetujui mitra
-  * [ ] Terdapat penyesuaian/revisi kebutuhan (Tuliskan revisi jika ada):
+  * [ ] Terdapat penyesuaian/revisi kebutuhan *(Tuliskan revisi jika ada):*
 
 ---
 
 ## 6. Verifikasi Integritas AI (TPL-07) & Pengesahan
 
-**Penggunaan AI Co-pilot:**
-Apakah tim menggunakan AI untuk membantu merumuskan skenario Given-When-Then?
-* [ ] Ya
-* [ ] Tidak
+* **Penggunaan AI Co-pilot:**
+  Apakah tim menggunakan AI untuk membantu merumuskan skenario Given-When-Then?
+  * [ ] Ya
+  * [ ] Tidak
+  *(Jika Ya, wajib melampirkan formulir TPL-07: AI Usage Disclosure & Verification Note).*
 
-*(Jika Ya, wajib melampirkan formulir TPL-07: AI Usage Disclosure & Verification Note).*
-
-**Tanda Tangan Tim & Pengesahan Dosen:**
-* **Phase Lead 3:** _______________________ (Tanggal: __________)
-* **Dosen Coach:** _______________________ (Tanggal: __________)  [ ] Approved
+### Tanda Tangan Tim & Pengesahan Dosen:
+* **Phase Lead 3:** `_______________________` (Tanggal: `__________`)
+* **Dosen Coach:** `_______________________` (Tanggal: `__________`) | [ ] Approved
