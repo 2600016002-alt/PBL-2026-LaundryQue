@@ -145,7 +145,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 [Diagram Flowchart Pengiriman Nota Otomatis] ([image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/b4ed822768cb4f7a1b62e414e9a87bc0b41ee595/starter-pack/assets/BPMN%20duplikat%20spintract%20revisi.png))
 [Diagram Flowchart Rekapitulasi Harian] ([image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/131ebecd851c1e14141e3cfe967d9cc71406f565/starter-pack/assets/flowchart%20rekapitulasi%20barang.png))
-[Diagram Flowchart Restock Barang] ([image]())
+[Diagram Flowchart Restock Barang] ([image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/f4af46e3ce4d70bd5d4dba5972d1f664c69eefd5/starter-pack/assets/flowchart%20restock%20barang.png))
 
 ---
 
@@ -234,7 +234,7 @@ KAMUS BAHASA
     total_barang              : INTEGER
     waktu_habis               : INTEGER
     stok_saat_ini             : STRING
-    tanggal                   : INTEGER
+    tanggal                   : DATE
      
 ALGORITMA Rekapan_riwayat_barang_habis
 
@@ -268,11 +268,11 @@ SELESAI
 
 ALGORITMA RekapHarian
 KAMUS BAHASA
-      tanggal : DATE
-        layanan : STRING       
-        total   : INTEGER      
-        metode  : STRING       
-        status  : STRING 
+        tanggal              : DATE
+        layanan              : STRING       
+        total                : INTEGER      
+        metode               : STRING       
+        status               : STRING 
 MULAI
 ALGORITMA
     INPUT pilihan_menu, data_transaksi
