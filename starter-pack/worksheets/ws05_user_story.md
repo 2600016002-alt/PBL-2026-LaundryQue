@@ -27,7 +27,7 @@
 Dalam tahap *Systems Analysis*, fokus utama tim adalah menentukan **APA (What)** yang dibutuhkan pengguna bisnis untuk memecahkan masalahnya, BUKAN **BAGAIMANA (How)** sistem dibangun secara teknis (Marakas & O'Brien, 2013).
 
 * **User Story** merepresentasikan kebutuhan fungsional dari sudut pandang pengguna bisnis dengan pola:
-  > *Sebagai Karyawan Laundry Que, saya ingin sistem secara otomatis membuat draft kode python struk belanjaan dan riwayat barang. Saya tinggal menyalin dan mengirimkan ke WhatsApp, sehingga dapat memangkas waktu dan lebih efisien.*
+  > *Sebagai Karyawan Laundry Que, saya ingin sistem secara otomatis membuat draft struk belanjaan dan riwayat barang. Saya tinggal menyalin dan mengirimkan ke WhatsApp, sehingga dapat memangkas waktu dan lebih efisien.*
 * **Acceptance Criteria (Given-When-Then)** mendefinisikan batas kondisi kapan sebuah fitur dinyatakan selesai dan memenuhi syarat penerimaan pengguna (Rainer et al., 2021).
 
 ---
@@ -38,7 +38,7 @@ Petakan minimal 3 User Story Utama yang langsung menjawab akar masalah pada D1 /
 
 ### User Story 1 (Fitur Nota Kasir / Input)
 * **Sebagai (As a):** Karyawan/kasir Laundry Que
-* **Saya ingin (I want to):** Setelah membayar, sistem secara otomatis membuat draft kode python struk belanjaan, sehingga saya hanya perlu menyalin dan mengirimkan ke WhatsApp pelanggan.
+* **Saya ingin (I want to):** Setelah membayar, sistem secara otomatis membuat draft struk belanjaan, sehingga saya hanya perlu menyalin dan mengirimkan ke WhatsApp pelanggan.
 * **Sehingga (So that):** Tidak perlu membuat struk secara manual, hanya perlu menyalin lalu mengirimkan saja.
 
 ### User Story 2 (Fitur Manajemen Stok / Data)
@@ -58,18 +58,18 @@ Petakan minimal 3 User Story Utama yang langsung menjawab akar masalah pada D1 /
 Susun kriteria penerimaan terstruktur untuk User Story (mencakup Skenario Sukses dan Skenario Penanganan Error):
 
 ### Skenario 1A: Transaksi Penjualan Berhasil (Happy Path)
-* **Diberikan (Given):** Pelanggan datang membawa baju lalu kasir memasukkan data pesanan pelanggan (nama, jenis layanan, dan nomor pelanggan). Setelah pelanggan membayar dan transaksi lunas, sistem akan membuat draft kode python struk belanjaan.
-* **Ketika (When):** Setelah pembayaran masuk dan transaksi terdeteksi lunas, kasir menekan tombol "Selesai & Buat Struk".
+* **Diberikan (Given):** Pelanggan datang membawa baju lalu kasir memasukkan data pesanan pelanggan (nama, jenis layanan, dan nomor pelanggan). Setelah pelanggan membayar dan transaksi lunas, sistem akan membuat draft struk belanjaan.
+* **Ketika (When):** Setelah pembayaran masuk dan transaksi terdeteksi lunas,Kasir menkonfirmasi pembayaran dengan mengetik "y/n" (yes or no) pada sistem.
 * **Maka (Then):** Sistem secara otomatis menghasilkan draft kode python berisi rincian struk belanjaan yang siap disalin untuk dikirimkan ke WhatsApp pelanggan.
 
 ### Skenario 1B: Pembayaran Belum Dikonfirmasi / Pending (Exception Path)
 * **Diberikan (Given):** Kasir berada di halaman pembayaran, tetapi ada kolom wajib yang kosong (misalnya nomor WhatsApp pelanggan) atau status pembayaran masih pending.
-* **Ketika (When):** Kasir mencoba menekan tombol "Selesai & Buat Struk".
-* **Maka (Then):** Sistem membatalkan pembuatan draft kode python dan menampilkan pesan peringatan agar kasir melengkapi data atau menyelesaikan konfirmasi pembayaran terlebih dahulu.
+* **Ketika (When):** Kasir menkonfirmasi pembayaran dengan mengetik "y/n" (yes atau tidak) pada sistem.
+* **Maka (Then):** Sistem membatalkan pembuatan draft struk dan menampilkan pesan peringatan agar kasir melengkapi data atau menyelesaikan konfirmasi pembayaran terlebih dahulu.
 
 ### Skenario 2A: Laporan Restock Berhasil (Happy Path)
 * **Diberikan (Given):** Kasir yang berjaga pada shift terakhir (shift 3) mengecek catatan penggunaan bahan baku laundry (air, gas, sabun, pewangi, dll) di dalam sistem dan status beberapa bahan baku sudah mencapai batas habis.
-* **Ketika (When):** Karyawan membuka menu "Riwayat Barang Habis" dan menyalin hasil rekapan yang ditampilkan sistem.
+* **Ketika (When):** Karyawan membuka menu "Riwayat Barang Habis" dan membuka WhatsApp admin lalu tekan "send" hasil rekapan yang ditampilkan sistem.
 * **Maka (Then):** Sistem menampilkan daftar rekapan riwayat barang yang telah habis (lengkap dengan nama barang dan waktu habisnya) dalam format yang rapi sehingga karyawan bisa langsung mengirimkannya secara manual ke WhatsApp Admin.
 
 ### Skenario 2B: Formulir Restock Kosong / Belum Memilih Barang (Exception Path)
