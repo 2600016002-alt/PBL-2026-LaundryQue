@@ -59,7 +59,7 @@ Keterkaitan Deliverable: **Bahan Utama Deliverable D1 Final (TPL-01) & D2 Draf (
 ├──────────────────────────────────────────────────────────────┤
 │ 3. SOFTWARE RESOURCES (Aplikasi & Prosedur Operational)                 │
 │    • Aplikasi Program: Python, Vscode, dan WhatsApp                     |
-│    • Prosedur Pengguna: Setelah membayar, sistem secara otomatis membuat draft kode python struk belanjaan, sehingga kasir hanya perlu menyalin dan mengirimkan ke whatsapp pelanggan.                                                                │
+│    • Prosedur Pengguna: Setelah membayar, sistem secara otomatis membuat draft kode struk belanjaan, sehingga kasir hanya perlu menyalin dan mengirimkan ke whatsapp pelanggan.                                                                
 ├──────────────────────────────────────────────────────────────┤
 │ 4. DATA RESOURCES (Struktur Data & Basis Data)                          │
 │    • Data Transaksi: Data transaksi tersimpan dalam aplikasi Spintrack  │
