@@ -16,7 +16,7 @@
 #### 1. IDENTIFIKASI KELOMPOK & SOLUSI
 * **Nama Tim:** Tim Bugenvil
 * **Nama UMKM Mitra:** Laundry Que
-* **Judul Solusi SI:** Pembuatan dan pengiriman Nota ke Pelanggan dan rekapitulasi laundry
+* **Judul Solusi SI:** Pembuatan dan pengiriman Nota ke Pelanggan, restock barang dan rekapitulasi laundry ke Admin
 * **Phase Lead 4 (Design):** Lailatul Fitriyah
 
 ---
@@ -26,9 +26,9 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 | Lapisan Arsitektur | Komponen Solusi Tim | Keterangan & Batasan |
 | :--- | :--- | :--- |
-| **1. Process Layer** *(Alur Kerja To-Be)* | 1.Kasir memasukkan data transaksi pelanggan ke sistem Phyton. 2.Sistem menghitung total pembayaran secara otomatis. 3. mengirim nota ke pelanggan. 4.| Alur transaksi kasir To-Be lebih efisien dibandingkan As-Is karena mengurangi pencatatan manual. |
-| **2. Data Layer** *(Struktur Data Logis)* | 1. Tabel Data Pelanggan. 2. Tabel Transaksi. 3. Tabel Nota Pembayaran. | Entitas data disimpan dalam sistem Phyton dan saling berkaitan sesuai kebutuhan operasional Laundry Que. |
-| **3. Application Layer** *(Modul Program)* | 1. Phyton sebagai aplikasi utama. 2. Form input transaksi. 3. Rumus otomatis untuk menghitung total pembayaran. 4. Template nota pembayaran. | Modul utama: Input transaksi, hitung total/diskon, pembuatan nota |
+| **1. Process Layer** *(Alur Kerja To-Be)* | 1.Kasir memasukkan data transaksi pelanggan ke sistem Phyton. 2.Sistem menghitung total pembayaran secara otomatis. 4. Sistem menghitung total omzet harian, 5.Sistem mengelompokkan metode pembayaran yang di pilih pelanggan 6.Sistem mengelompokkan berdasarkan jenis layanan yang di pilih oleh pelanggan 7. Mengirim nota ke pelanggan. 8. Mengirim permintaan restock ke Admin 9. mengirim rekapitulasi ke Admin.| Alur transaksi, restock dan rekapitulasi kasir To-Be lebih efisien dibandingkan As-Is karena mengurangi pencatatan manual. |
+| **2. Data Layer** *(Struktur Data Logis)* | 1. Tabel Data Pelanggan. 2. Tabel Transaksi. 3. Tabel Nota Pembayaran. 4.Tabel Restock Barang. 5. Tabel Rekapitulasi.| Entitas data disimpan dalam sistem Phyton dan saling berkaitan sesuai kebutuhan operasional Laundry Que. |
+| **3. Application Layer** *(Modul Program)* | 1. Phyton sebagai aplikasi utama. 2. Form input transaksi. 3. Rumus otomatis untuk menghitung total pembayaran dan rekapitulasi harian. 4. Template nota pembayaran. 5.Template restock barang. 6.Template rekapitulasi harian. | Modul utama: Input transaksi, hitung total, pembuatan nota, pembuatan draft restock barang dan draft rekapitulasi harian. |
 | **4. Infrastructure Layer** *(Perangkat Fisik)* |1. Laptop atau komputer kasir. 2. Smartphone karyawan. 3. Koneksi internet Wi-Fi atau data seluler. 4. sistem Phyton. 5. Sistem operasi Windows atau Android. | Hardware: Smartphone POS; Net: Wi-Fi/4G; OS: Windows/Android. |
 
 ---
@@ -38,13 +38,15 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 
 * **Input:**
   * Nama pelanggan
-  * no.telpon pelanggan
+  * no.telpon pelanggan di awali 62XXXXXXXXXXXX
   * jumlah tabung yang di pakai
-  * jenis layanan: * cuci dan kering : Rp20000
+  * jenis layanan: pertabung
+      cuci dan kering : Rp20000
                    * cuci : Rp10000
                    * keringkan : Rp10000
   * metode pembayaran : * Qris
                         * Cash
+  *karyawan menekan tombol Send pada WhatsApp
   
 * **Processing:**
  1.Kasir memasukkan nama dan nomor telepon pelanggan.
@@ -63,42 +65,44 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * Nomor telpon pelanggan
   * Jenis layanan yang di pilih
   * Metode pembayaran
-  * Status pembayaran (lunas atau belum lunas)
-  * Nota teransaksi yang dikirim otomatis melalui WhatsApp pelanggan.
+  * Status pembayaran lunas
+  * Nota transaksi yang dikirim otomatis melalui WhatsApp pelanggan.
 
 * **Storage:**
-  * Menyimpan data pelanggan , jenis layanan, dan pembayaran di Google Sheets.
+  * Menyimpan data pelanggan , jenis layanan, dan pembayaran di file CSV.
 
 * **Control (Error Handling):**
   * memastikan nama pelanggan den nomor telpon tidak kosong
-  * membastikan nomor telpon di isi dengan format yang benar
+  * memastikan nomor telpon di isi dengan format yang benar
   * memastikan jumlah tabung yang di gunakan lebih dari 0
   * memastikan jumlah layanan sudah dipilih
-  * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan harga layanan,
+  * sistem menghitung ulang total pembayaran berdasarkan jumlah tabung dan jenis layanan yang dipilih pelanggan.
+  * no telpon di awali dengan 62XXXXXXXXXXX
+  * nota di kirim apabila transaksi sudah lunas.
 
 
 * **Fitur Fungsional Utama:** Rekapan riwayat barang habis untuk pengajuan restock
 
 * **Input:**
   * karyawan membuka menu "Rekapan riwayat Barang Habis"
-  * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, status 
-  * karyawan menekan tombol "salin"
+  * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, tanggal, dan waktu habis.
+  * karyawan menekan tombol Send pada WhatsApp
 
 * **Prosessing:**
  1. sistem menerima permintaan membuka menu "Riwayat barang habis".
  2. sistem mengecek apakah ada barang habis.
  3. sistem memilih bahan baku yang statusnya sudah mencapai batas habis.
  4. sistem mengurutkan bahan baku mana yg habis duluan berdasarkan waktunya
- 5. sistem menyusun rekapan menjadi teks yang rapi(nomor, nama barang, waktu habis)
- 6. sistem menyalin teks ke clipboard, saat tombol "Salin" ditekan.
+ 5. sistem menyusun rekapan menjadi teks yang rapi(nomor, nama barang, tanggal dan waktu habis)
+ 6. sistem menyalin teks ke clipboard.
+ 7. kasir menekan Send pada WhatsApp untuk mengirim pesan.
 
 * **Output:**
- * daftar barang habis ( nama + waktu habis ) tertulis di layar.
- * teks rekapan siap di tempel ke "WhatsAap".
- * muncul notifikasi "Rekapan berhasil disalin".
-
+ * daftar barang habis ( nama barang + tanggal dan waktu habis ) tertulis di layar.
+ * teks rekapan siap di kirim melalui "WhatsAap".
+   
 * **Storage:**
- * menyimpan data barang mana yang habis, waktu dan tanggal barang yang habis, data di simpan di database sistem
+ * menyimpan data barang mana yang habis, waktu dan tanggal barang yang habis, data di simpan di CSV
 
 * **Control (Error Handling):**
  * nama barang tidak boleh kosong
@@ -106,6 +110,33 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
  * jumlah stock harus angka dan tidak kurang dari 0
  * sistem menyimpan data barang habis (nama barang, tanggal, dan jam ) jika datanya lengkap.
 
+* **Fitur Fungsional Utama:** Laporan dan Rekapitulasi Harian Laundry Que.
+* **Input:**
+  * Karyawan membuka menu "Laporan dan Rekapitulasi"
+  * Data transaksi harian. 
+  * Karyawan menekan tombol Send pada WhatsApp
+
+* **Prosessing:**
+  * Sistem mengambil data transaksi lunas hari ini.
+  * Sistem menghitung total pemdapatan hari ini.
+  * Sistem menghitung jumlah per layanan.
+  * Sistem menghitung total per metode pembayaran.
+  * Sistem menyiapkan pesan yang siap di kirim ke WhatsApp Admin
+  * Kasir menekan Send pada WhatsApp untuk mengirimkan ke Admin.
+
+* **Output:**
+ * Laporan rekapitulasi transaksi hari ini.
+ * Teks rekapan siap di kirim melalui "WhatsAap"
+   
+* **Storage:**
+ * Menyimpan data transaksi lunas, total pendapatan, jumlah layanan yang diambil, metode di file CSV.
+
+* **Control (Error Handling):**
+ * Transaksi lunas hari ini.
+ * Informasi bila belum ada transaksi.
+ * No.telpon admin harus angka dan di awali 26XXXXXXXXXXXX.
+ * Konfirmasi sebelum membuka WhatsApp.
+   
 ---
 
 #### 4. DIAGRAM ALIR (FLOWCHART) LOGIKA PROGRAM
@@ -161,7 +192,7 @@ if metode == "Cash":
     konfirmasi_cash(total)
 elif metode == "QRIS":
     konfirmasi_qris(total)
-status = "Lunas"
+status = "Lunas" hanya di isi bila pembayaran sudah terkonfirmasi.
 
 transaksi = simpan_transaksi(pelanggan, layanan, total, metode, status)
 nota = buat_nota(transaksi)
@@ -277,8 +308,6 @@ PROSEDUR saat_tombol_salin_ditekan(teks_rekapan):
     else:
         TAMPILKAN "Gagal salin otomatis, salin manual:"
         TAMPILKAN teks_rekapan
-
-
 
 
 SELESAI
