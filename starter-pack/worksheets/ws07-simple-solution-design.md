@@ -88,7 +88,7 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * data stock bahan baku dari sistem : nama barang, stock saat ini, batas habis, tanggal, dan waktu habis.
   * karyawan menekan tombol Send pada WhatsApp
 
-* **Prosessing:**
+* **Processing:**
  1. sistem menerima permintaan membuka menu "Riwayat barang habis".
  2. sistem mengecek apakah ada barang habis.
  3. sistem memilih bahan baku yang statusnya sudah mencapai batas habis.
@@ -98,17 +98,18 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
  7. kasir menekan Send pada WhatsApp untuk mengirim pesan.
 
 * **Output:**
- * daftar barang habis ( nama barang + tanggal dan waktu habis ) tertulis di layar.
- * teks rekapan siap di kirim melalui "WhatsAap".
+  * daftar barang habis ( nama barang + tanggal dan waktu habis ) tertulis di layar.
+  * teks rekapan siap di kirim melalui "WhatsAap".
    
 * **Storage:**
- * menyimpan data barang mana yang habis, waktu dan tanggal barang yang habis, data di simpan di CSV
+  * menyimpan data barang mana yang habis, waktu dan tanggal barang yang habis, data di simpan di CSV
 
 * **Control (Error Handling):**
- * nama barang tidak boleh kosong
- * waktu habis harus menggunakan format tanggal dan jam yang benar 
- * jumlah stock harus angka dan tidak kurang dari 0
- * sistem menyimpan data barang habis (nama barang, tanggal, dan jam ) jika datanya lengkap.
+  * nama barang tidak boleh kosong
+  * waktu habis harus menggunakan format tanggal dan jam yang benar 
+  * jumlah stock harus angka dan tidak kurang dari 0
+  * sistem menyimpan data barang habis (nama barang, tanggal, dan jam ) jika datanya lengkap.
+
 
 * **Fitur Fungsional Utama:** Laporan dan Rekapitulasi Harian Laundry Que.
 * **Input:**
@@ -116,26 +117,26 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
   * Data transaksi harian. 
   * Karyawan menekan tombol Send pada WhatsApp
 
-* **Prosessing:**
-  * Sistem mengambil data transaksi lunas hari ini.
-  * Sistem menghitung total pemdapatan hari ini.
-  * Sistem menghitung jumlah per layanan.
-  * Sistem menghitung total per metode pembayaran.
-  * Sistem menyiapkan pesan yang siap di kirim ke WhatsApp Admin
-  * Kasir menekan Send pada WhatsApp untuk mengirimkan ke Admin.
+* **Processing:**
+ 1. Sistem mengambil data transaksi lunas hari ini.
+ 2. Sistem menghitung total pemdapatan hari ini.
+ 3. Sistem menghitung jumlah per layanan.
+ 4. Sistem menghitung total per metode pembayaran.
+ 5. Sistem menyiapkan pesan yang siap di kirim ke WhatsApp Admin
+ 6. Kasir menekan Send pada WhatsApp untuk mengirimkan ke Admin.
 
 * **Output:**
- * Laporan rekapitulasi transaksi hari ini.
- * Teks rekapan siap di kirim melalui "WhatsAap"
+  * Laporan rekapitulasi transaksi hari ini.
+  * Teks rekapan siap di kirim melalui "WhatsAap"
    
 * **Storage:**
- * Menyimpan data transaksi lunas, total pendapatan, jumlah layanan yang diambil, metode di file CSV.
+  * Menyimpan data transaksi lunas, total pendapatan, jumlah layanan yang diambil, metode di file CSV.
 
 * **Control (Error Handling):**
- * Transaksi lunas hari ini.
- * Informasi bila belum ada transaksi.
- * No.telpon admin harus angka dan di awali 26XXXXXXXXXXXX.
- * Konfirmasi sebelum membuka WhatsApp.
+  * Transaksi lunas hari ini.
+  * Informasi bila belum ada transaksi.
+  * No.telpon admin harus angka dan di awali 26XXXXXXXXXXXX.
+  * Konfirmasi sebelum membuka WhatsApp.
    
 ---
 
