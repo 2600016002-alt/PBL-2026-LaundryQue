@@ -144,6 +144,8 @@ Petakan solusi Anda ke dalam 4 lapisan arsitektur terintegrasi:
 *Petunjuk: Gambarkan diagram alir terstruktur menggunakan simbol standar (Persegi Panjang = Proses, Belah Ketupat = Keputusan IF-ELSE, Jajar Genjang = Input/Output, Oval = Start/End).*
 
 [Diagram Flowchart Pengiriman Nota Otomatis] ([image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/b4ed822768cb4f7a1b62e414e9a87bc0b41ee595/starter-pack/assets/BPMN%20duplikat%20spintract%20revisi.png))
+[Diagram Flowchart Rekapitulasi Harian] ([image](https://github.com/2600016002-alt/PBL-2026-LaundryQue/blob/131ebecd851c1e14141e3cfe967d9cc71406f565/starter-pack/assets/flowchart%20rekapitulasi%20barang.png))
+[Diagram Flowchart Restock Barang] ([image]())
 
 ---
 
@@ -164,44 +166,66 @@ KAMUS BAHASA
     total_bayar               : INTEGER
     status_lunas              : BOOLEAN
 
-ALUR LOGIKA:
-def proses_nota_laundryque():
-    nama = input("Nama: ")
-    no_hp = input("No. HP ")
+ALGORITMA
+    // Data pelanggan
+    INPUT nama, no_telepon
 
-  # Sistem Python
-   if pelanggan_terdaftar(no_hp):
-       pelanggan = ambil_data_pelanggan(no_hp)
-   else:
-       pelanggan = simpan_pelanggan_baru(nama, no_hp)
+    IF pelanggan_terdaftar(no_telepon) THEN
+        pelanggan ← ambil_data_pelanggan(no_telepon)
+    ELSE
+        pelanggan ← simpan_pelanggan_baru(nama, no_telepon)
+    ENDIF
 
-  # Kasir Pilih Layanan
-  layanan, harga = None, 0
-  while layanan is None:
-      if tanya("Pilih Cuci & Kering?"):
-          layanan, harga = "Cuci dan Keringkan", 20000
-      elif tanya("Pilih Cuci?"):
-          layanan, harga = "Cuci", 10000
-      elif tanya("Pilih Kering?"):
-          layanan, harga = "keringkan", 10000
-      # else: pilih ulang
+    // Kasir memilih layanan
+    layanan ← ""
+    harga ← 0
+    WHILE layanan = "" DO
+        OUTPUT "Pilih Cuci & Kering? (y/n)"
+        INPUT pilihan
+        IF pilihan = 'y' THEN
+            layanan ← "Cuci dan Keringkan"
+            harga ← 20000
+        ELSE
+            OUTPUT "Pilih Cuci? (y/n)"
+            INPUT pilihan
+            IF pilihan = 'y' THEN
+                layanan ← "Cuci"
+                harga ← 10000
+            ELSE
+                OUTPUT "Pilih Kering? (y/n)"
+                INPUT pilihan
+                IF pilihan = 'y' THEN
+                    layanan ← "Keringkan"
+                    harga ← 10000
+                ENDIF
+            ENDIF
+        ENDIF
+    ENDWHILE
 
-total = hitung_total(harga)
+    total_bayar ← hitung_total(harga)
 
-metode = input("Metode Pembayaran (Cash/QRIS): ")
-if metode == "Cash":
-    konfirmasi_cash(total)
-elif metode == "QRIS":
-    konfirmasi_qris(total)
-status = "Lunas" hanya di isi bila pembayaran sudah terkonfirmasi.
+    // Pembayaran
+    REPEAT
+        INPUT metode_pembayaran
+    UNTIL metode_pembayaran = "Cash" OR metode_pembayaran = "QRIS"
 
-transaksi = simpan_transaksi(pelanggan, layanan, total, metode, status)
-nota = buat_nota(transaksi)
+    status_lunas ← FALSE
+    WHILE NOT status_lunas DO
+        OUTPUT "Pembayaran ", total_bayar, " sudah diterima? (y/n)"
+        INPUT konfirmasi
+        IF konfirmasi = 'y' THEN
+            status_lunas ← TRUE
+        ENDIF
+    ENDWHILE
 
-# Klik tombol kirim WhatsApp
-pesan = siapkan_pesan_wa(nota)
-kirim_pesan(pesan, no_hp)
-#Pelanggan: nota diterima selesai
+    // Transaksi dan nota
+    transaksi ← simpan_transaksi(pelanggan, layanan, total_bayar,
+                                 metode_pembayaran, status_lunas)
+    nota ← buat_nota(transaksi)
+
+    // Tombol kirim WhatsApp ditekan
+    pesan ← siapkan_pesan_wa(nota)
+    kirim_pesan(pesan, no_telepon)
 
 ALGORITMA Rekapan_riwayat_barang_habis
 
@@ -212,107 +236,71 @@ KAMUS BAHASA
     stok_saat_ini             : STRING
     tanggal                   : INTEGER
      
-FUNGSI parse_waktu(nilai):
-    if nilai == NULL ATAU TRIM(STRING(nilai)) == "":
-        KEMBALIKAN NULL
+ALGORITMA Rekapan_riwayat_barang_habis
 
-    FORMAT_VALID = ["YYYY-MM-DD HH:MM:SS", "YYYY-MM-DD HH:MM", "DD/MM/YYYY HH:MM"]
-    sekarang = WAKTU_SEKARANG()
-    teks = TRIM(STRING(nilai))
+MULAI
+   INPUT pilihan_menu, data_stok
+    barang_habis ← kosong
 
-    UNTUK SETIAP fmt DI FORMAT_VALID:
-        if COCOK_FORMAT(teks, fmt):
-            hasil = KONVERSI_STRING_KE_DATETIME(teks, fmt)
-            if hasil > sekarang:
-                KEMBALIKAN NULL
-            KEMBALIKAN hasil
-        else:
-            LANJUTKAN
+    FOR EACH b IN data_stok DO
+        IF b.stok ≤ b.batas_habis THEN
+            tambahkan b ke barang_habis
+        ENDIF
+    ENDFOR
 
-    KEMBALIKAN NULL
+    IF barang_habis = kosong THEN
+        OUTPUT "Tidak ada barang yang habis"
+    ELSE
+        urutkan barang_habis berdasarkan waktu_habis    // paling lama dulu
 
+        teks_rekap ← "Rekap Barang Habis"
+        nomor ← 1
+        FOR EACH b IN barang_habis DO
+            tambahkan (nomor, b.nama, b.waktu_habis) ke teks_rekap
+            nomor ← nomor + 1
+        ENDFOR
 
-PROSEDUR muat_dan_rekam_riwayat_barang_habis(data_stok, riwayat_db):
-
-    if data_stok == NULL ATAU data_stok KOSONG:
-        TAMPILKAN "Belum ada riwayat barang habis."
-        KEMBALIKAN ""
-
-    barang_habis = []
-    nama_tercatat = HIMPUNAN_KOSONG()
-
-    UNTUK SETIAP item DI data_stok:
-        if item["nama"] == NULL:
-            LANJUTKAN
-
-        nama   = TRIM(STRING(item["nama"]))
-        stok   = item["stok"]
-        batas  = item["batas_habis"]
-        status = item["status"]
-        waktu  = parse_waktu(item["waktu_habis"])
-
-        if nama == "":
-            LANJUTKAN
-        elif stok BUKAN ANGKA ATAU stok < 0:
-            LANJUTKAN
-        elif batas BUKAN ANGKA ATAU batas < 0:
-            LANJUTKAN
-        elif status != "HABIS" ATAU stok > batas:
-            LANJUTKAN
-
-        if LOWER(nama) TIDAK ADA DI nama_tercatat:
-            TAMBAHKAN LOWER(nama) KE nama_tercatat
-            TAMBAHKAN {nama: nama, waktu_habis: waktu} KE barang_habis
-
-        if waktu != NULL:
-            record = {
-                nama: nama,
-                tanggal: FORMAT_TANGGAL(waktu, "YYYY-MM-DD"),
-                jam: FORMAT_JAM(waktu, "HH:MM:SS")
-            }
-            if record TIDAK ADA DI riwayat_db:
-                TAMBAHKAN record KE riwayat_db
-
-    if barang_habis KOSONG:
-        TAMPILKAN "Belum ada riwayat barang habis."
-        KEMBALIKAN ""
-        
-    URUTKAN barang_habis BERDASARKAN:
-        1. (waktu_habis == NULL) ASC
-        2. waktu_habis ASC
-        3. LOWER(nama) ASC
-
-    baris_rekapan = ["LAPORAN RESTOCK"]
-    nomor = 1
-    UNTUK SETIAP b DI barang_habis:
-        if b.waktu_habis != NULL:
-            teks_waktu = FORMAT_DATETIME(b.waktu_habis, "DD/MM/YYYY HH:MM")
-        else:
-            teks_waktu = "waktu tidak tercatat"
-
-        TAMPILKAN "- " + b.nama + " (" + teks_waktu + ")"
-        TAMBAHKAN nomor + ". " + b.nama + " - " + teks_waktu KE baris_rekapan
-        nomor = nomor + 1
-
-    teks_rekapan = GABUNGKAN(baris_rekapan, "\n")
-    TAMPILKAN teks_rekapan
-
-    KEMBALIKAN teks_rekapan
-
-
-PROSEDUR saat_tombol_salin_ditekan(teks_rekapan):
-    if teks_rekapan KOSONG:
-        KELUAR
-
-    if SALIN_KE_CLIPBOARD(teks_rekapan) == BERHASIL:
-        TAMPILKAN "Rekapan berhasil disalin."
-    else:
-        TAMPILKAN "Gagal salin otomatis, salin manual:"
-        TAMPILKAN teks_rekapan
-
-
+        OUTPUT teks_rekap
+        salin_ke_clipboard(teks_rekap)
+        // Kasir menempel teks di WhatsApp, lalu menekan Send
+    ENDIF
 SELESAI
 
+ALGORITMA RekapHarian
+KAMUS BAHASA
+      tanggal : DATE
+        layanan : STRING       
+        total   : INTEGER      
+        metode  : STRING       
+        status  : STRING 
+MULAI
+ALGORITMA
+    INPUT pilihan_menu, data_transaksi
+    hari_ini ← tanggal_sekarang()
+
+    jumlah_transaksi ← 0
+    omzet ← 0
+    jumlah_layanan ← kosong
+    total_metode ← kosong
+
+    FOR EACH t IN data_transaksi DO
+        IF t.status = "Lunas" AND t.tanggal = hari_ini THEN
+            jumlah_transaksi ← jumlah_transaksi + 1
+            omzet ← omzet + t.total
+            jumlah_layanan[t.layanan] ← jumlah_layanan[t.layanan] + 1
+            total_metode[t.metode] ← total_metode[t.metode] + t.total
+        ENDIF
+    ENDFOR
+
+    OUTPUT jumlah_transaksi, omzet, jumlah_layanan, total_metode
+
+    INPUT konfirmasi
+    IF konfirmasi = 'y' THEN
+        laporan ← susun_laporan(jumlah_transaksi, omzet,
+                                jumlah_layanan, total_metode)
+        siapkan_pesan_wa_admin(laporan)
+    ENDIF
+SELESAI
 ---
 
 ### CHECKLIST REFLEKSI & PENGESAHAN WS07
