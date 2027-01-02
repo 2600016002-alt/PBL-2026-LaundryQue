@@ -2,3 +2,6 @@ id,no hp,layanan,total,metode,status,waktu
 1,6282125292007,keringkan,10000,cash,Lunas,01-01-2027 12:06
 2,2682125292007,cuci,10000,QRIS,Lunas,01-01-2027 12:13
 3,6285725122683,cuci dan kering,20000,QRIS,Lunas,01-01-2027 20:24
+4,2682125292007,cuci,10000,cash,Lunas,02-01-2027 10:24
+5,6282125292007,cuci dan kering,20000,Cash,Lunas,02-01-2027 10:43
+6,6281225292007,cuci dan kering,20000,QRIS,Lunas,02-01-2027 10:53

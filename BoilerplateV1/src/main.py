@@ -28,7 +28,7 @@ from urllib.parse import quote
 import datastore as ds
 import ui
 
-NOMOR_ADMIN = 2682125292007  # teks, diawali 62
+NOMOR_ADMIN = "628xxxxxxxxxx"  # teks, diawali 62
 # ===========================================================================
 # 1. DAFTARKAN TABEL DATA                                   <- TODO TIM
 # ===========================================================================
@@ -40,8 +40,8 @@ ds.siapkan_tabel("data_utama", ["id", "nama", "kategori", "jumlah"])
 ds.siapkan_tabel("nota", ["id", "nama pelanggan", "no. telpon pelanggan", "jenis layanan", "metode pembayaran"])
 def isi_data_tabel():
     if not ds.semua("nota"):
-        ds.tambah("nota", {"nama pelanggan": "Citra", "no. telpon pelanggan": "2682125292007", "jenis layanan": "cuci kering", "metode pembayaran": "Qris"})
-        ds.tambah("nota", {"nama pelanggan": "Rizky", "no. telpon pelanggan": "2682125292007", "jenis layanan": "cuci", "metode pembayaran": "Tunai"})
+        ds.tambah("nota", {"nama pelanggan": "Citra", "no. telpon pelanggan": "268xxxxxxxxxx", "jenis layanan": "cuci kering", "metode pembayaran": "Qris"})
+        ds.tambah("nota", {"nama pelanggan": "Rizky", "no. telpon pelanggan": "268xxxxxxxxxx", "jenis layanan": "cuci", "metode pembayaran": "Tunai"})
 
 ds.siapkan_tabel("restock", ["id", "nama barang", "jumlah barang", "tanggal restock"])
 def isi_data_tabel():
@@ -70,7 +70,7 @@ JENIS_LAYANAN = {"cuci dan kering": 20000, "cuci": 10000, "keringkan": 10000}
 
 
 def normalisasi_hp(no_hp):
-    """082125292007 -> 6282125292007 (format yang dibutuhkan WhatsApp)."""
+    """08xxxxxxxxxx -> 628xxxxxxxxxx (format yang dibutuhkan WhatsApp)."""
     no_hp = "".join(c for c in no_hp if c.isdigit())
     if no_hp.startswith("0"):
         no_hp = "62" + no_hp[1:]
@@ -267,7 +267,7 @@ def laporan_rekap():
     print("1. Lihat Rekap Transaksi & Omzet hari ini")
     print("2. Kirim Laporan ke admin melalui WhatsApp")
     print("3. Kembali ke Menu Utama")
-    pilihan = ui.input_pilihan("pilih", [1, 2, 3])
+    pilihan = ui.input_pilihan("pilih", [1, 2, 0])
     if pilihan == "0":
         return
 
@@ -386,6 +386,7 @@ def susun_menu():
     menu["Kasir & Transaksi"] = kasir_transaksi
     menu["Nota Digital"] = nota_digital
     menu["Laporan & Rekap"] = laporan_rekap
+    menu["Restock Barang"] = restock_barang
    # menu.update(ui.buat_menu_crud("data_utama", kolom_angka=["jumlah"]))
     return menu
 
